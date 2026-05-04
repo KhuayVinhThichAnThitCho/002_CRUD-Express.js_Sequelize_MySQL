@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách User</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand" href="/">CRUD User</a>
+    <div class="navbar-nav">
+      <a class="nav-link" href="/home">Trang chủ</a>
+      <a class="nav-link" href="/crud">Thêm User</a>
+      <a class="nav-link active" href="/get-crud">Danh sách User</a>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Danh sách User</h3>
+      <a href="/crud" class="btn btn-primary">Thêm User</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+      <thead class="thead-dark">
+        <tr>
+          <th>Email</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Address</th>
+          <th style="width: 160px;">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% for (let i = 0; i < datalist.length; i++) { %>
+          <tr>
+            <td><%= datalist[i].email %></td>
+            <td><%= datalist[i].firstName %></td>
+            <td><%= datalist[i].lastName %></td>
+            <td><%= datalist[i].address %></td>
+            <td>
+              <a class="btn btn-warning btn-sm" href="/edit-crud?id=<%= datalist[i].id %>">Sửa</a>
+              <a class="btn btn-danger btn-sm" href="/delete-crud?id=<%= datalist[i].id %>">Xóa</a>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
